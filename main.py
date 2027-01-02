@@ -80,7 +80,9 @@ def main():
         paths = [path.strip() for path in vocabs_file.readlines()]
         tokenizers = [BenchmarkTokenizer(path) for path in paths]
         for path, tokenizer in tqdm(zip(paths, tokenizers)):
-            name = os.path.basename(path).rstrip(".json")
+            name = os.path.basename(path)
+            if name.endswith(".json"):
+                name = name[:-5]
             checkpoint_path = os.path.join("checkpoints", name + ".json")
 
             if os.path.exists(checkpoint_path):
